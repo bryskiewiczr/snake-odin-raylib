@@ -1,13 +1,24 @@
-package snake
+package game
 
 import rl "vendor:raylib"
+import "../options"
 
-TICK_INTERVAL :: 0.1
+
 
 GameSettings :: struct {
-    window_width: int,
-    window_height: int,
-    cell_size: int
+    window_title: cstring,
+    window_width: i32,
+    window_height: i32,
+    cell_size: i32,
+    is_fullscreen: bool,
+    master_volume: f32,
+    music_volume: f32,
+    sfx_volume: f32,
+    is_muted: bool
+}
+
+DifficultySettings :: struct {
+//    cell_size: int
 }
 
 GameData :: struct {
@@ -16,7 +27,8 @@ GameData :: struct {
     snake: Snake,
     food: Food,
     game_over: bool,
-    game_settings: GameSettings
+    game_settings: GameSettings,
+    game_state: GameState
 }
 
 // Global Game Data Struct
@@ -29,10 +41,12 @@ init :: proc() -> GameData {
     game_data.score = init_score()
     game_data.game_over = false
     game_data.game_settings = {
-        window_height = WINDOW_HEIGHT,
-        window_width = WINDOW_WIDTH,
-        cell_size = CELL_SIZE
+        window_title = "Snake Game",
+        window_height = options.WINDOW_HEIGHT,
+        window_width = options.WINDOW_WIDTH,
+        cell_size = options.CELL_SIZE
     }
+    game_data.game_state = GameState.MainMenu
     return game_data
 }
 
@@ -70,20 +84,20 @@ update :: proc(game_data: ^GameData) {
     // Self collision check
     for i : int = 1; i < len(snake.segments); i += 1 {
         if rl.Vector2Equals(get_head(snake).pos, snake.segments[i].pos) {
-            game_data.game_over = true
+            game_data.game_state = GameState.GameOver
         }
     }
 
     // Boundaries check
     switch {
-        case get_head(snake).pos.x >= WINDOW_WIDTH / CELL_SIZE:
+        case get_head(snake).pos.x >= options.WINDOW_WIDTH / options.CELL_SIZE:
             fallthrough
         case get_head(snake).pos.x < 0:
             fallthrough
-        case get_head(snake).pos.y >= WINDOW_HEIGHT / CELL_SIZE:
+        case get_head(snake).pos.y >= options.WINDOW_HEIGHT / options.CELL_SIZE:
             fallthrough
         case get_head(snake).pos.y < 0:
-            game_data.game_over = true
+            game_data.game_state = GameState.GameOver
     }
 }
 
@@ -109,5 +123,5 @@ handle_input :: proc(game_data: ^GameData) {
 }
 
 reset_tick :: proc(game_data: ^GameData) {
-    game_data.tick -= TICK_INTERVAL
+    game_data.tick -= options.TICK_INTERVAL
 }

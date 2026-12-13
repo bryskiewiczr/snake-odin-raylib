@@ -1,35 +1,55 @@
-package snake
+package app
 
 import rl "vendor:raylib"
-
-WINDOW_WIDTH :: 400
-WINDOW_HEIGHT :: 400
-CELL_SIZE :: 20
+import "game"
+import "game_screens"
+import "options"
 
 main :: proc() {
-    rl.InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "Snake Game")
+    game_data: game.GameData = game.init()
+
+    rl.InitWindow(
+        game_data.game_settings.window_width,
+        game_data.game_settings.window_height,
+        game_data.game_settings.window_title
+    )
     rl.SetTargetFPS(60)
-    // init
-    game_data = init()
-
-    for (!rl.WindowShouldClose() && !game_data.game_over) {
-        // update
-        delta_time: f32 = rl.GetFrameTime()
-        game_data.tick += delta_time
-        handle_input(&game_data)
-
-        for (game_data.tick >= TICK_INTERVAL) {
-            update(&game_data)
-            reset_tick(&game_data)
-        }
+    for (!rl.WindowShouldClose() && game_data.game_state != game.GameState.QuitGame) {
 
         rl.BeginDrawing()
         rl.ClearBackground(rl.BLACK)
 
-        // draw
-        draw(&game_data)
+        #partial switch game_data.game_state {
+            case game.GameState.RestartGame:
+                game.reset_snake(&game_data.snake)
+                game_data = game.init()
+                game_data.game_state = game.GameState.Playing
 
+            case game.GameState.MainMenu:
+                game_screens.draw_main_menu(&game_data)
+
+            case game.GameState.Playing:
+                delta_time: f32 = rl.GetFrameTime()
+                game_data.tick += delta_time
+                game.handle_input(&game_data)
+                for (game_data.tick >= options.TICK_INTERVAL) {
+                    game.update(&game_data)
+                    game.reset_tick(&game_data)
+                }
+                game.draw(&game_data)
+
+            case game.GameState.GameOver:
+                game_screens.draw_retry(&game_data)
+
+            case game.GameState.QuitGame:
+                /*
+                 *  game.GameState.QuitGame exits
+                 *  the while loop at line 17
+                 *  so no manual action is necessary
+                 */
+        }
         rl.EndDrawing()
     }
+    game.destroy_snake(&game_data.snake)
     rl.CloseWindow()
 }

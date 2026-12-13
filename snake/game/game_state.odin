@@ -1,10 +1,12 @@
-package snake
+package game
 
 GameState :: enum {
     MainMenu,
     Settings,
     Difficulty,
+    RestartGame,
     Playing,
     Paused,
-    GameOver
+    GameOver,
+    QuitGame
 }

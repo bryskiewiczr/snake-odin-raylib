@@ -1,0 +1,6 @@
+package options
+
+WINDOW_WIDTH :: 800
+WINDOW_HEIGHT :: 800
+CELL_SIZE :: 20
+TICK_INTERVAL :: 0.1

@@ -1,7 +1,9 @@
-package snake
+package game
 
 import rl "vendor:raylib"
 import "core:math/rand"
+import "../draw"
+import "../options"
 
 Food :: struct {
     pos: rl.Vector2,
@@ -9,8 +11,8 @@ Food :: struct {
 }
 
 get_food_pos :: proc() -> rl.Vector2 {
-    x: int = rand.int_range(0, WINDOW_WIDTH / CELL_SIZE)
-    y: int = rand.int_range(0, WINDOW_HEIGHT / CELL_SIZE)
+    x: int = rand.int_range(0, options.WINDOW_WIDTH / options.CELL_SIZE)
+    y: int = rand.int_range(0, options.WINDOW_HEIGHT / options.CELL_SIZE)
     return {cast(f32)x, cast(f32)y}
 }
 
@@ -39,11 +41,11 @@ move_food :: proc(food: ^Food, snake: ^Snake) {
 }
 
 draw_food :: proc(food: ^Food) {
-    draw_rect_with_borders(
-    cast(i32)food.pos.x * CELL_SIZE,
-    cast(i32)food.pos.y * CELL_SIZE,
-    CELL_SIZE,
-    CELL_SIZE,
+    draw.draw_rect_with_borders(
+    cast(i32)food.pos.x * options.CELL_SIZE,
+    cast(i32)food.pos.y * options.CELL_SIZE,
+    options.CELL_SIZE,
+    options.CELL_SIZE,
     food.color,
     rl.BLACK
     )

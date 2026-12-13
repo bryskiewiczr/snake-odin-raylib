@@ -1,11 +1,13 @@
-package snake
+package game
 
 import rl "vendor:raylib"
+import "../draw"
+import "../options"
 
 START_LENGTH : int : 3
 START_POSITION : rl.Vector2 : {
-    (WINDOW_WIDTH / CELL_SIZE) / 2,
-    (WINDOW_HEIGHT / CELL_SIZE) / 2
+    (options.WINDOW_WIDTH / options.CELL_SIZE) / 2,
+    (options.WINDOW_HEIGHT / options.CELL_SIZE) / 2
 }
 
 Direction :: enum {
@@ -73,11 +75,11 @@ get_tail :: proc(snake: ^Snake) -> SnakeSegment {
 
 draw_snake :: proc(snake: ^Snake) {
     for i := 0; i < len(snake.segments); i += 1 {
-        draw_rect_with_borders(
-            cast(i32)snake.segments[i].pos.x * CELL_SIZE,
-            cast(i32)snake.segments[i].pos.y * CELL_SIZE,
-            CELL_SIZE,
-            CELL_SIZE,
+        draw.draw_rect_with_borders(
+            cast(i32)snake.segments[i].pos.x * options.CELL_SIZE,
+            cast(i32)snake.segments[i].pos.y * options.CELL_SIZE,
+        options.CELL_SIZE,
+        options.CELL_SIZE,
             rl.GREEN,
             rl.DARKGREEN
         )
