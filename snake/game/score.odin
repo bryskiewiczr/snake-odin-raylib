@@ -27,7 +27,7 @@ draw_score :: proc(score: ^Score) {
     rl.DrawText(
         score.score_str,
         10, 10,
-        18,
+        36,
         rl.YELLOW
     )
 }

@@ -100,9 +100,10 @@ update :: proc(game_data: ^GameData) {
 }
 
 draw :: proc(game_data: ^GameData) {
+    draw_score(&game_data.score)
     draw_snake(&game_data.snake)
     draw_food(&game_data.food)
-    draw_score(&game_data.score)
+
 
     if game_data.game_state == GameState.Paused {
         draw_pause_text()
