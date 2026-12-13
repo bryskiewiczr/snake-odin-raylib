@@ -1,6 +1,5 @@
 package snake
 
-import "core:fmt"
 import rl "vendor:raylib"
 
 main :: proc() {
@@ -15,7 +14,7 @@ main :: proc() {
         game_data.tick += delta_time
         handle_input(&game_data)
 
-        for (game_data.tick >= 0.1) {
+        for (game_data.tick >= TICK_INTERVAL) {
             update(&game_data)
             reset_tick(&game_data)
         }

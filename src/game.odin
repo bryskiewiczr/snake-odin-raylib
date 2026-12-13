@@ -5,6 +5,7 @@ import rl "vendor:raylib"
 WINDOW_WIDTH :: 800
 WINDOW_HEIGHT :: 800
 CELL_SIZE :: 20
+TICK_INTERVAL :: 0.1
 
 GameSettings :: struct {
     window_width: int,
@@ -39,7 +40,14 @@ init :: proc() -> GameData {
 
 update :: proc(game_data: ^GameData) {
     snake: ^Snake = &game_data.snake
-    direction: Direction = snake.direction
+
+    /*
+    *  Each update call verify if the next_direction is not
+    *  opposite of current_direction (180 turn)
+    */
+    if Direction_Vectors[snake.next_direction] + Direction_Vectors[snake.current_direction] != rl.Vector2Zero() {
+        snake.current_direction = snake.next_direction
+    }
 
     /*
     *  Move the Snake
@@ -48,7 +56,7 @@ update :: proc(game_data: ^GameData) {
     *  Pop the last element of the snake (old tail)
     */
     cur_head_pos: rl.Vector2 = snake.segments[0].pos
-    new_head_pos: rl.Vector2 = cur_head_pos + Direction_Vectors[direction] * CELL_SIZE
+    new_head_pos: rl.Vector2 = cur_head_pos + Direction_Vectors[snake.current_direction] * CELL_SIZE
     new_head: SnakeSegment = {new_head_pos}
     inject_at(&snake.segments, 0, new_head)
     pop(&snake.segments)
@@ -61,32 +69,18 @@ draw :: proc(game_data: ^GameData) {
 handle_input :: proc(game_data: ^GameData) {
     snake: ^Snake = &game_data.snake
 
-    cur_direction: Direction = snake.direction
-    req_direction: Direction = cur_direction  // initialize as current direction
-
     switch {
         case rl.IsKeyPressed(rl.KeyboardKey.LEFT):
-            req_direction = Direction.Left
+            snake.next_direction = Direction.Left
         case rl.IsKeyPressed(rl.KeyboardKey.RIGHT):
-            req_direction = Direction.Right
+            snake.next_direction = Direction.Right
         case rl.IsKeyPressed(rl.KeyboardKey.UP):
-            req_direction = Direction.Up
+            snake.next_direction = Direction.Up
         case rl.IsKeyPressed(rl.KeyboardKey.DOWN):
-            req_direction = Direction.Down
+            snake.next_direction = Direction.Down
     }
-
-    /*
-    *  Check if current and requested vectors are opposite
-    *  e.g. Left and Right. If so, simply ignore the input
-    *  and set requested direction to current direction/
-    */
-    if Direction_Vectors[req_direction] + Direction_Vectors[cur_direction] == rl.Vector2Zero() {
-        req_direction = cur_direction
-    }
-
-    snake.direction = req_direction
 }
 
 reset_tick :: proc(game_data: ^GameData) {
-    game_data.tick = 0.0
+    game_data.tick -= TICK_INTERVAL
 }

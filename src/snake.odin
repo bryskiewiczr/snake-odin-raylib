@@ -25,12 +25,14 @@ SnakeSegment :: struct {
 
 Snake :: struct {
     segments: [dynamic]SnakeSegment,
-    direction: Direction
+    current_direction: Direction,
+    next_direction: Direction
 }
 
 init_snake :: proc() -> Snake {
     snake: Snake = {}
-    snake.direction = Direction.Right
+    snake.current_direction = Direction.Right
+    snake.next_direction = Direction.Right
 
     for i: int = 0; i < START_LENGTH; i+= 1 {
         x: f32 = (START_POSITION.x - cast(f32)i) * CELL_SIZE
