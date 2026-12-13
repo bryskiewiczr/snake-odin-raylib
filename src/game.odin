@@ -2,9 +2,6 @@ package snake
 
 import rl "vendor:raylib"
 
-WINDOW_WIDTH :: 800
-WINDOW_HEIGHT :: 800
-CELL_SIZE :: 20
 TICK_INTERVAL :: 0.1
 
 GameSettings :: struct {
@@ -17,6 +14,7 @@ GameData :: struct {
     tick: f32,
     score: int,
     snake: Snake,
+    food: Food,
     game_over: bool,
     game_settings: GameSettings
 }
@@ -28,6 +26,7 @@ init :: proc() -> GameData {
     snake: Snake = init_snake()
     game_data.tick = 0.0
     game_data.snake = init_snake()
+    game_data.food = init_food()
     game_data.score = 0
     game_data.game_over = false
     game_data.game_settings = {
@@ -40,6 +39,7 @@ init :: proc() -> GameData {
 
 update :: proc(game_data: ^GameData) {
     snake: ^Snake = &game_data.snake
+    food: ^Food = &game_data.food
 
     /*
     *  Each update call verify if the next_direction is not
@@ -55,15 +55,29 @@ update :: proc(game_data: ^GameData) {
     *  Create and inject a new head element at new head position
     *  Pop the last element of the snake (old tail)
     */
-    cur_head_pos: rl.Vector2 = snake.segments[0].pos
-    new_head_pos: rl.Vector2 = cur_head_pos + Direction_Vectors[snake.current_direction] * CELL_SIZE
+    cur_head_pos: rl.Vector2 = get_head(snake).pos
+    new_head_pos: rl.Vector2 = cur_head_pos + Direction_Vectors[snake.current_direction]
     new_head: SnakeSegment = {new_head_pos}
     inject_at(&snake.segments, 0, new_head)
     pop(&snake.segments)
+
+    // Food collision
+    if rl.Vector2Equals(get_head(snake).pos, food.pos) {
+        move_food(food, snake)
+        add_snake_element(snake, get_tail(snake).pos)
+    }
+
+    // Self collision check
+    for i : int = 1; i < len(snake.segments); i += 1 {
+        if rl.Vector2Equals(get_head(snake).pos, snake.segments[i].pos) {
+            game_data.game_over = true
+        }
+    }
 }
 
 draw :: proc(game_data: ^GameData) {
     draw_snake(&game_data.snake)
+    draw_food(&game_data.food)
 }
 
 handle_input :: proc(game_data: ^GameData) {

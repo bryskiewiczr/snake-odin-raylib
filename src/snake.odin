@@ -3,7 +3,10 @@ package snake
 import rl "vendor:raylib"
 
 START_LENGTH : int : 3
-START_POSITION : rl.Vector2 : {20, 20}
+START_POSITION : rl.Vector2 : {
+    (WINDOW_WIDTH / CELL_SIZE) / 2,
+    (WINDOW_HEIGHT / CELL_SIZE) / 2
+}
 
 Direction :: enum {
     Left,
@@ -35,8 +38,8 @@ init_snake :: proc() -> Snake {
     snake.next_direction = Direction.Right
 
     for i: int = 0; i < START_LENGTH; i+= 1 {
-        x: f32 = (START_POSITION.x - cast(f32)i) * CELL_SIZE
-        y: f32 = START_POSITION.y * CELL_SIZE
+        x: f32 = (START_POSITION.x - cast(f32)i)
+        y: f32 = START_POSITION.y
         append(&snake.segments,
             SnakeSegment{{x, y}}
         )
@@ -54,22 +57,30 @@ reset_snake :: proc(snake: ^Snake) -> Snake {
     return new_snake
 }
 
+add_snake_element :: proc(snake: ^Snake, pos: rl.Vector2) {
+    append(
+        &snake.segments,
+        SnakeSegment{ pos }
+    )
+}
+
+get_head :: proc(snake: ^Snake) -> SnakeSegment {
+    return snake.segments[0]
+}
+
+get_tail :: proc(snake: ^Snake) -> SnakeSegment {
+    return snake.segments[len(snake.segments) - 1]
+}
+
 draw_snake :: proc(snake: ^Snake) {
     for i := 0; i < len(snake.segments); i += 1 {
-        rl.DrawRectangle(
-        cast(i32)snake.segments[i].pos.x,
-        cast(i32)snake.segments[i].pos.y,
-        CELL_SIZE,
-        CELL_SIZE,
-        rl.GREEN
-        )
-
-        rl.DrawRectangleLines(
-            cast(i32)snake.segments[i].pos.x,
-            cast(i32)snake.segments[i].pos.y,
+        draw_rect_with_borders(
+            cast(i32)snake.segments[i].pos.x * CELL_SIZE,
+            cast(i32)snake.segments[i].pos.y * CELL_SIZE,
             CELL_SIZE,
             CELL_SIZE,
-            rl.BLACK
+            rl.GREEN,
+            rl.DARKGREEN
         )
     }
 }
