@@ -33,7 +33,7 @@ Snake :: struct {
 }
 
 init_snake :: proc() -> Snake {
-    snake: Snake = {}
+    snake: Snake = {make([dynamic]SnakeSegment), Direction.Right, Direction.Right}
     snake.current_direction = Direction.Right
     snake.next_direction = Direction.Right
 
@@ -48,13 +48,12 @@ init_snake :: proc() -> Snake {
 }
 
 destroy_snake :: proc(snake: ^Snake) {
-
+    delete(snake.segments)
 }
 
-reset_snake :: proc(snake: ^Snake) -> Snake {
+reset_snake :: proc(snake: ^Snake) {
     destroy_snake(snake)
-    new_snake: Snake = init_snake()
-    return new_snake
+    snake^ = init_snake()
 }
 
 add_snake_element :: proc(snake: ^Snake, pos: rl.Vector2) {

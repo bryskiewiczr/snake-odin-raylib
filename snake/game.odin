@@ -23,7 +23,6 @@ GameData :: struct {
 game_data: GameData = {}
 
 init :: proc() -> GameData {
-    snake: Snake = init_snake()
     game_data.tick = 0.0
     game_data.snake = init_snake()
     game_data.food = init_food()

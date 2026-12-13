@@ -9,11 +9,12 @@ Score :: struct {
 }
 
 init_score :: proc() -> Score {
-    score: Score = Score{0, "Score: 0"}
+    score: Score = {0, "Score: 0"}
     return score
 }
 
 reset_score :: proc(game_data: ^GameData) {
+    game_data.score.score_str = "Score: 0"
     game_data.score.score_val = 0
 }
 
