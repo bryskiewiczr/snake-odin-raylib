@@ -7,6 +7,7 @@
 
 # Odin build dir
 # bin/
+.idea
 
 # User-specific stuff
 .idea/**/workspace.xml

@@ -12,7 +12,7 @@ GameSettings :: struct {
 
 GameData :: struct {
     tick: f32,
-    score: int,
+    score: Score,
     snake: Snake,
     food: Food,
     game_over: bool,
@@ -27,7 +27,7 @@ init :: proc() -> GameData {
     game_data.tick = 0.0
     game_data.snake = init_snake()
     game_data.food = init_food()
-    game_data.score = 0
+    game_data.score = init_score()
     game_data.game_over = false
     game_data.game_settings = {
         window_height = WINDOW_HEIGHT,
@@ -45,7 +45,7 @@ update :: proc(game_data: ^GameData) {
     *  Each update call verify if the next_direction is not
     *  opposite of current_direction (180 turn)
     */
-    if Direction_Vectors[snake.next_direction] + Direction_Vectors[snake.current_direction] != rl.Vector2Zero() {
+    if Direction_Vectors[snake.next_direction] + Direction_Vectors[snake.current_direction] != rl.Vector2(0) {
         snake.current_direction = snake.next_direction
     }
 
@@ -65,6 +65,7 @@ update :: proc(game_data: ^GameData) {
     if rl.Vector2Equals(get_head(snake).pos, food.pos) {
         move_food(food, snake)
         add_snake_element(snake, get_tail(snake).pos)
+        add_score(game_data)
     }
 
     // Self collision check
@@ -73,11 +74,24 @@ update :: proc(game_data: ^GameData) {
             game_data.game_over = true
         }
     }
+
+    // Boundaries check
+    switch {
+        case get_head(snake).pos.x >= WINDOW_WIDTH / CELL_SIZE:
+            fallthrough
+        case get_head(snake).pos.x < 0:
+            fallthrough
+        case get_head(snake).pos.y >= WINDOW_HEIGHT / CELL_SIZE:
+            fallthrough
+        case get_head(snake).pos.y < 0:
+            game_data.game_over = true
+    }
 }
 
 draw :: proc(game_data: ^GameData) {
     draw_snake(&game_data.snake)
     draw_food(&game_data.food)
+    draw_score(&game_data.score)
 }
 
 handle_input :: proc(game_data: ^GameData) {

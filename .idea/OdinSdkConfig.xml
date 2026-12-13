@@ -6,6 +6,6 @@
     <option name="odinCheckerEnabled" value="true" />
     <option name="highlightUnknownReferencesEnabled" value="false" />
     <option name="conditionalSymbolResolutionEnabled" value="false" />
-    <option name="cacheEnabled" value="true" />
+    <option name="cacheEnabled" value="false" />
   </component>
 </project>
