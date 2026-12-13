@@ -3,8 +3,6 @@ package game
 import rl "vendor:raylib"
 import "../options"
 
-
-
 GameSettings :: struct {
     window_title: cstring,
     window_width: i32,
@@ -105,6 +103,10 @@ draw :: proc(game_data: ^GameData) {
     draw_snake(&game_data.snake)
     draw_food(&game_data.food)
     draw_score(&game_data.score)
+
+    if game_data.game_state == GameState.Paused {
+        draw_pause_text()
+    }
 }
 
 handle_input :: proc(game_data: ^GameData) {
@@ -119,9 +121,35 @@ handle_input :: proc(game_data: ^GameData) {
             snake.next_direction = Direction.Up
         case rl.IsKeyPressed(rl.KeyboardKey.DOWN):
             snake.next_direction = Direction.Down
+        case rl.IsKeyPressed(rl.KeyboardKey.ESCAPE):
+            game_data.game_state = GameState.Paused if game_data.game_state != GameState.Paused else GameState.Playing
     }
 }
 
 reset_tick :: proc(game_data: ^GameData) {
     game_data.tick -= options.TICK_INTERVAL
+}
+
+draw_pause_text :: proc() {
+    font_size: i32 = 32
+    text1: cstring = "Game is Paused"
+    text2: cstring = "(ESC) to continue"
+    text_size: i32 = rl.MeasureText(text1, font_size)
+    text1_size: i32 = rl.MeasureText(text1, font_size)
+    text2_size: i32 = rl.MeasureText(text2, font_size)
+    vertical_offset: i32 = font_size + (font_size / 2)
+    rl.DrawText(
+        text1,
+        (options.WINDOW_WIDTH / 2) - (text1_size / 2),
+        options.WINDOW_HEIGHT / 3,
+        32,
+        rl.WHITE
+    )
+    rl.DrawText(
+        text2,
+        (options.WINDOW_WIDTH / 2) - (text2_size / 2),
+        options.WINDOW_HEIGHT / 3 + vertical_offset,
+        32,
+        rl.WHITE
+    )
 }

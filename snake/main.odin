@@ -14,6 +14,8 @@ main :: proc() {
         game_data.game_settings.window_title
     )
     rl.SetTargetFPS(60)
+    rl.SetExitKey(nil)
+
     for (!rl.WindowShouldClose() && game_data.game_state != game.GameState.QuitGame) {
 
         rl.BeginDrawing()
@@ -27,6 +29,11 @@ main :: proc() {
 
             case game.GameState.MainMenu:
                 game_screens.draw_main_menu(&game_data)
+
+            case game.GameState.Paused:
+                delta_time: f32 = 0.0
+                game.handle_input(&game_data)
+                game.draw(&game_data)
 
             case game.GameState.Playing:
                 delta_time: f32 = rl.GetFrameTime()
