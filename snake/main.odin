@@ -4,15 +4,18 @@ import rl "vendor:raylib"
 import "game"
 import "game_screens"
 import "options"
+import "audio"
 
 main :: proc() {
     game_data: game.GameData = game.init()
-
     rl.InitWindow(
         game_data.game_settings.window_width,
         game_data.game_settings.window_height,
         game_data.game_settings.window_title
     )
+    rl.InitAudioDevice()
+    game_audio: audio.GameAudio = audio.init_audio()
+
     rl.SetTargetFPS(60)
     rl.SetExitKey(nil)
 
@@ -40,7 +43,7 @@ main :: proc() {
                 game_data.tick += delta_time
                 game.handle_input(&game_data)
                 for (game_data.tick >= options.TICK_INTERVAL) {
-                    game.update(&game_data)
+                    game.update(&game_data, &game_audio)
                     game.reset_tick(&game_data)
                 }
                 game.draw(&game_data)
@@ -58,5 +61,7 @@ main :: proc() {
         rl.EndDrawing()
     }
     game.destroy_snake(&game_data.snake)
+    audio.unload_sfx(&game_audio)
+    rl.CloseAudioDevice()
     rl.CloseWindow()
 }

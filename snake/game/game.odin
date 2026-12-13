@@ -2,6 +2,7 @@ package game
 
 import rl "vendor:raylib"
 import "../options"
+import "../audio"
 
 GameSettings :: struct {
     window_title: cstring,
@@ -48,7 +49,7 @@ init :: proc() -> GameData {
     return game_data
 }
 
-update :: proc(game_data: ^GameData) {
+update :: proc(game_data: ^GameData, game_audio: ^audio.GameAudio) {
     snake: ^Snake = &game_data.snake
     food: ^Food = &game_data.food
 
@@ -77,6 +78,7 @@ update :: proc(game_data: ^GameData) {
         move_food(food, snake)
         add_snake_element(snake, get_tail(snake).pos)
         add_score(game_data)
+        rl.PlaySound(game_audio.eat_sound)
     }
 
     // Self collision check
@@ -103,7 +105,6 @@ draw :: proc(game_data: ^GameData) {
     draw_score(&game_data.score)
     draw_snake(&game_data.snake)
     draw_food(&game_data.food)
-
 
     if game_data.game_state == GameState.Paused {
         draw_pause_text()
