@@ -24,20 +24,30 @@ init_food :: proc() -> Food {
 }
 
 move_food :: proc(food: ^Food, snake: ^Snake) {
-    new_pos: rl.Vector2 = get_food_pos()
+    for {
+        is_valid: bool = true
+        new_pos: rl.Vector2 = get_food_pos()
 
-    // If the new position is the same as old
-    if rl.Vector2Equals(new_pos, food.pos) {
-        move_food(food, snake)
-    }
+        // If the new position is the same as old
+        if rl.Vector2Equals(new_pos, food.pos) {
+            is_valid = false    // unnecessary but verbose
+            continue
+        }
 
-    // If the food spawns inside the snake
-    for i := 0; i < len(snake.segments) ; i += 1 {
-        if rl.Vector2Equals(new_pos, snake.segments[i].pos) {
-            move_food(food, snake)
+        // If the food spawns inside the snake
+        for i := 0; i < len(snake.segments) ; i += 1 {
+            if rl.Vector2Equals(new_pos, snake.segments[i].pos) {
+                is_valid = false
+                break
+            }
+        }
+
+        if is_valid {
+            food.pos = new_pos
+            return
         }
     }
-    food.pos = new_pos
+
 }
 
 draw_food :: proc(game_data: ^GameData) {
