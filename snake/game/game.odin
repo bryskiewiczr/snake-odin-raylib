@@ -3,6 +3,7 @@ package game
 import rl "vendor:raylib"
 import "../options"
 import "../audio"
+import "../draw"
 
 GameSettings :: struct {
     window_title: cstring,
@@ -10,6 +11,7 @@ GameSettings :: struct {
     window_height: i32,
     cell_size: i32,
     is_fullscreen: bool,
+    color_palette: draw.Palette,
     master_volume: f32,
     music_volume: f32,
     sfx_volume: f32,
@@ -43,6 +45,7 @@ init :: proc() -> GameData {
         window_title = "Snake Game",
         window_height = options.WINDOW_HEIGHT,
         window_width = options.WINDOW_WIDTH,
+        color_palette = draw.PALETTE_CYBER,
         cell_size = options.CELL_SIZE
     }
     game_data.game_state = GameState.MainMenu
@@ -102,9 +105,9 @@ update :: proc(game_data: ^GameData, game_audio: ^audio.GameAudio) {
 }
 
 draw :: proc(game_data: ^GameData) {
-    draw_score(&game_data.score)
-    draw_snake(&game_data.snake)
-    draw_food(&game_data.food)
+    draw_score(game_data)
+    draw_snake(game_data)
+    draw_food(game_data)
 
     if game_data.game_state == GameState.Paused {
         draw_pause_text()

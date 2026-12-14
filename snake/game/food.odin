@@ -19,7 +19,7 @@ get_food_pos :: proc() -> rl.Vector2 {
 init_food :: proc() -> Food {
     food: Food = {}
     food.pos = get_food_pos()
-    food.color = rl.MAROON
+//    food.color = rl.MAROON
     return food
 }
 
@@ -40,14 +40,15 @@ move_food :: proc(food: ^Food, snake: ^Snake) {
     food.pos = new_pos
 }
 
-draw_food :: proc(food: ^Food) {
+draw_food :: proc(game_data: ^GameData) {
+    food: Food = game_data.food
     draw.draw_rect_with_borders(
     cast(i32)food.pos.x * options.CELL_SIZE,
     cast(i32)food.pos.y * options.CELL_SIZE,
     options.CELL_SIZE,
     options.CELL_SIZE,
-    food.color,
-    rl.BLACK
+    game_data.game_settings.color_palette.food,
+    game_data.game_settings.color_palette.food_border
     )
 }
 

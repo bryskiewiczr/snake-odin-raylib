@@ -1,0 +1,62 @@
+package draw
+
+import rl "vendor:raylib"
+
+Palette :: struct {
+    bg:           rl.Color,
+    snake:        rl.Color,
+    snake_border: rl.Color,
+    food:         rl.Color,
+    food_border:  rl.Color,
+    ui_text:      rl.Color,
+}
+
+// 1. Dark Mode Neon Arcade
+PALETTE_NEON :: Palette{
+    bg           = {0x12, 0x16, 0x1f, 0xff}, // Near-black slate
+    snake        = {0x38, 0xe8, 0x9e, 0xff}, // Electric mint
+    snake_border = {0x14, 0x7a, 0x52, 0xff}, // Deep emerald
+    food         = {0xff, 0x4d, 0x6d, 0xff}, // Hot coral
+    food_border  = {0x99, 0x1b, 0x35, 0xff}, // Crimson shadow
+    ui_text      = {0xe2, 0xe8, 0xf0, 0xff}, // Crisp off-white
+}
+
+// 2. Classic Retro LCD (Game Boy)
+PALETTE_RETRO :: Palette{
+    bg           = {0x9b, 0xbc, 0x0f, 0xff}, // Light olive LCD
+    snake        = {0x30, 0x62, 0x30, 0xff}, // Mid-dark olive
+    snake_border = {0x0f, 0x38, 0x0f, 0xff}, // Deepest pixel green
+    food         = {0x8b, 0xac, 0x0f, 0xff}, // Subtle olive fill
+    food_border  = {0x0f, 0x38, 0x0f, 0xff}, // Deepest pixel green
+    ui_text      = {0x0f, 0x38, 0x0f, 0xff}, // Deepest pixel green
+}
+
+// 3. Warm Earth & Forest
+PALETTE_EARTH :: Palette{
+    bg           = {0xfb, 0xf7, 0xf3, 0xff}, // Warm cream
+    snake        = {0x42, 0x6e, 0x5d, 0xff}, // Forest green
+    snake_border = {0x24, 0x42, 0x36, 0xff}, // Dark pine
+    food         = {0xe5, 0x98, 0x66, 0xff}, // Warm terracotta
+    food_border  = {0x9c, 0x52, 0x27, 0xff}, // Burnt sienna
+    ui_text      = {0x20, 0x28, 0x3d, 0xff}, // Deep navy-slate
+}
+
+// 4. Minimalist Pastel
+PALETTE_PASTEL :: Palette{
+    bg           = {0xf4, 0xf1, 0xea, 0xff}, // Soft paper
+    snake        = {0x5c, 0x7c, 0xfa, 0xff}, // Periwinkle blue
+    snake_border = {0x36, 0x4f, 0xc7, 0xff}, // Cobalt blue
+    food         = {0xff, 0xa9, 0x4d, 0xff}, // Soft tangerine
+    food_border  = {0xd9, 0x48, 0x0f, 0xff}, // Deep orange
+    ui_text      = {0x2b, 0x2d, 0x42, 0xff}, // Charcoal
+}
+
+// 5. Cyberpunk Sunset
+PALETTE_CYBER :: Palette{
+    bg           = {0x1a, 0x10, 0x25, 0xff}, // Deep plum-black
+    snake        = {0x00, 0xf5, 0xd4, 0xff}, // Bright cyan
+    snake_border = {0x00, 0x8b, 0x8b, 0xff}, // Dark teal
+    food         = {0xf7, 0x25, 0x85, 0xff}, // Neon magenta
+    food_border  = {0x72, 0x09, 0xb7, 0xff}, // Electric violet
+    ui_text      = {0xff, 0xbe, 0x0b, 0xff}, // Arcade gold
+}

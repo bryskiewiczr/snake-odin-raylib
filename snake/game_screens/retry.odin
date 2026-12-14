@@ -1,8 +1,6 @@
 package game_screens
 
-import "core:fmt"
 import rl "vendor:raylib"
-import "../draw"
 import "../options"
 import "../game"
 

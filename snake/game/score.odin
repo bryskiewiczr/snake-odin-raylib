@@ -23,11 +23,12 @@ add_score :: proc(game_data: ^GameData) {
     game_data.score.score_str = fmt.ctprintf("Score: %d", game_data.score.score_val)
 }
 
-draw_score :: proc(score: ^Score) {
+draw_score :: proc(game_data: ^GameData) {
+    score: Score = game_data.score
     rl.DrawText(
         score.score_str,
         10, 10,
         36,
-        rl.YELLOW
+        game_data.game_settings.color_palette.ui_text
     )
 }

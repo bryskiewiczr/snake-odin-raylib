@@ -11,8 +11,8 @@ draw_rect_with_borders :: proc(
     rl.DrawRectangle(
         x,
         y,
-        w,
-        h,
+        w - 1,
+        h - 1,
         fill_color
     )
     rl.DrawRectangleLines(

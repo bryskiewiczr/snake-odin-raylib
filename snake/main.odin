@@ -22,7 +22,7 @@ main :: proc() {
     for (!rl.WindowShouldClose() && game_data.game_state != game.GameState.QuitGame) {
 
         rl.BeginDrawing()
-        rl.ClearBackground(rl.BLACK)
+        rl.ClearBackground(game_data.game_settings.color_palette.bg)
 
         #partial switch game_data.game_state {
             case game.GameState.RestartGame:
