@@ -13,7 +13,9 @@ main :: proc() {
         game_data.game_settings.window_height,
         game_data.game_settings.window_title
     )
+    defer rl.CloseWindow()
     rl.InitAudioDevice()
+    defer rl.CloseAudioDevice()
     game_audio: audio.GameAudio = audio.init_audio()
 
     rl.SetTargetFPS(60)
@@ -22,6 +24,7 @@ main :: proc() {
     for (!rl.WindowShouldClose() && game_data.game_state != game.GameState.QuitGame) {
 
         rl.BeginDrawing()
+        defer rl.EndDrawing()
         rl.ClearBackground(game_data.game_settings.color_palette.bg)
 
         #partial switch game_data.game_state {
@@ -58,10 +61,7 @@ main :: proc() {
                  *  so no manual action is necessary
                  */
         }
-        rl.EndDrawing()
     }
     game.destroy_snake(&game_data.snake)
     audio.unload_sfx(&game_audio)
-    rl.CloseAudioDevice()
-    rl.CloseWindow()
 }
