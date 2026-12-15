@@ -4,7 +4,7 @@ import rl "vendor:raylib"
 import "../draw"
 import "../options"
 
-START_LENGTH : int : 30
+START_LENGTH : int : 5
 START_POSITION : rl.Vector2 : {
     (options.WINDOW_WIDTH / options.CELL_SIZE) / 2,
     (options.WINDOW_HEIGHT / options.CELL_SIZE) / 2

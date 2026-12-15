@@ -6,6 +6,9 @@ import "../draw"
 import "../options"
 import "../game"
 
+dropdown_edit : bool = false
+active_option: i32 = 0
+
 draw_main_menu :: proc(game_data: ^game.GameData) {
     rl.GuiSetStyle(.DEFAULT, cast(i32)rl.GuiDefaultProperty.TEXT_SIZE, rl.GuiGetFont().baseSize * 2)
 
@@ -44,6 +47,19 @@ draw_main_menu :: proc(game_data: ^game.GameData) {
         button_height
     }, "Quit"
     )
+
+
+    if (rl.GuiDropdownBox({100, 100, 300, 20}, "Retro;Cyber;Earth;Neon;Pastel", &active_option, dropdown_edit) != 0) {
+        dropdown_edit = !dropdown_edit
+
+        if active_option == 0 { game_data.game_settings.color_palette = draw.PALETTE_RETRO }
+        if active_option == 1 { game_data.game_settings.color_palette = draw.PALETTE_CYBER }
+        if active_option == 2 { game_data.game_settings.color_palette = draw.PALETTE_EARTH }
+        if active_option == 3 { game_data.game_settings.color_palette = draw.PALETTE_NEON }
+        if active_option == 4 { game_data.game_settings.color_palette = draw.PALETTE_PASTEL }
+    }
+
+
 
     switch {
         case start_game:

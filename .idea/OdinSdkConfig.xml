@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="com.lasagnerd.odin.settings.OdinSdkConfigPersistentState">
-    <option name="toolchainId" value="6d29b68f-ad3b-43f0-85c0-ee2dac828cf7" />
+    <option name="toolchainId" value="2c580137-03ae-4593-80da-06ffb54f3f8b" />
     <option name="semanticAnnotatorEnabled" value="true" />
     <option name="odinCheckerEnabled" value="true" />
     <option name="highlightUnknownReferencesEnabled" value="false" />
